@@ -24,9 +24,15 @@ tasks.register<Delete>("clean") {
 }
 
 subprojects {
-    afterEvaluate {
+    val configureSdk: Project.() -> Unit = {
         extensions.findByName("android")?.let { ext ->
             (ext as com.android.build.gradle.BaseExtension).compileSdkVersion(36)
         }
     }
+    if (state.executed) {
+        configureSdk()
+    } else {
+        afterEvaluate { configureSdk() }
+    }
+}
 }
