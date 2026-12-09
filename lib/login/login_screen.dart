@@ -78,7 +78,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Center(
                   child: SingleChildScrollView(
                     keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
+                        ScrollViewKeyboardDismissBehavior.onDrag,
                     padding: EdgeInsets.fromLTRB(
                       20,
                       16,
@@ -122,10 +122,11 @@ class _LoginScreenState extends State<LoginScreen> {
                               onPressed: isLoading ? null : _submit,
                               style: OutlinedButton.styleFrom(
                                 foregroundColor: Colors.white,
-                                backgroundColor:
-                                Colors.white.withOpacity(0.10),
+                                backgroundColor: Colors.white.withOpacity(0.10),
                                 side: const BorderSide(
-                                    color: Colors.white, width: 2),
+                                  color: Colors.white,
+                                  width: 2,
+                                ),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),
                                 ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../app_text.dart';
 
 class AppHeader extends StatelessWidget {
@@ -73,10 +74,7 @@ class AppHeader extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           // 1. Mutable Background Image
-          Image.asset(
-            imagePath,
-            fit: BoxFit.cover,
-          ),
+          Image.asset(imagePath, fit: BoxFit.cover),
 
           // 2. Gradient Overlay for Contrast
           DecoratedBox(
@@ -106,7 +104,8 @@ class AppHeader extends StatelessWidget {
                 if (showBackButton)
                   _buildHeaderIconButton(
                     icon: leadingIcon,
-                    onTap: onBackPressed ?? () => Navigator.of(context).maybePop(),
+                    onTap:
+                        onBackPressed ?? () => Navigator.of(context).maybePop(),
                   )
                 else
                   const SizedBox.shrink(),
@@ -148,7 +147,8 @@ class AppHeader extends StatelessWidget {
             left: 16,
             right: 16,
             bottom: 16,
-            child: bottomWidget ??
+            child:
+                bottomWidget ??
                 titleWidget ??
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -168,10 +168,7 @@ class AppHeader extends StatelessWidget {
     );
   }
 
-  Widget _buildHeaderIconButton({
-    required IconData icon,
-    VoidCallback? onTap,
-  }) {
+  Widget _buildHeaderIconButton({required IconData icon, VoidCallback? onTap}) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
@@ -191,10 +188,7 @@ class AppHeader extends StatelessWidget {
         child: IconButton(
           icon: Icon(icon, color: Colors.black87),
           onPressed: onTap,
-          constraints: const BoxConstraints(
-            minWidth: 40,
-            minHeight: 40,
-          ),
+          constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
           padding: const EdgeInsets.all(8),
         ),
       ),

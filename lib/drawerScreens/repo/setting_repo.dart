@@ -42,7 +42,8 @@ class SettingRepo {
         imageResponse.data == null ||
         imageResponse.data!.isEmpty) {
       throw Exception(
-          imageResponse.message ?? 'Failed to upload profile image.');
+        imageResponse.message ?? 'Failed to upload profile image.',
+      );
     }
 
     final String imageResponseUri = imageResponse.data!;
@@ -75,22 +76,26 @@ class SettingRepo {
       }
     }
 
-    final List<PublicUserSettingRequest> updatedSettingsList = settingMap.entries
+    final List<PublicUserSettingRequest> updatedSettingsList = settingMap
+        .entries
         .map((e) => PublicUserSettingRequest(key: e.key, value: e.value))
         .toList();
 
     final request = SettingRequestModel(
       age: currentUser?.age ?? 0,
       email: currentUser?.email,
-      favouriteClients: currentUser?.favouriteClients ?? [
-        "736b7c24-61ee-4330-cad4-08da94b9da53",
-        "71fafc7f-dddf-4a58-28e1-08d950d9887d",
-        "e6e2839b-013b-4aee-290e-08d950d9887d",
-        "a5953e92-ec83-4b11-1b14-08da9d3f5a64",
-        "9fd3eb28-03f1-4004-f244-08dab1b55d1e"
-      ],
+      favouriteClients:
+          currentUser?.favouriteClients ??
+          [
+            "736b7c24-61ee-4330-cad4-08da94b9da53",
+            "71fafc7f-dddf-4a58-28e1-08d950d9887d",
+            "e6e2839b-013b-4aee-290e-08d950d9887d",
+            "a5953e92-ec83-4b11-1b14-08da9d3f5a64",
+            "9fd3eb28-03f1-4004-f244-08dab1b55d1e",
+          ],
       firstName: currentUser?.firstName,
-      fullName: currentUser?.fullName ??
+      fullName:
+          currentUser?.fullName ??
           '${currentUser?.firstName} ${currentUser?.lastName}'.trim(),
       gender: currentUser?.gender ?? 0,
       id: currentUser?.id ?? userId,
@@ -100,8 +105,8 @@ class SettingRepo {
       lastName: currentUser?.lastName,
       publicUserSettings: updatedSettingsList,
       token: currentUser?.token,
-      userGroupId: currentUser?.userGroupId ??
-          "00000000-0000-0000-0000-000000000000",
+      userGroupId:
+          currentUser?.userGroupId ?? "00000000-0000-0000-0000-000000000000",
       username: currentUser?.username.isNotEmpty == true
           ? currentUser!.username
           : (currentUser?.email ?? ''),
@@ -111,7 +116,9 @@ class SettingRepo {
     return await updateSettings(request);
   }
 
-  Future<SettingResponseModel> updateSettings(SettingRequestModel request) async {
+  Future<SettingResponseModel> updateSettings(
+    SettingRequestModel request,
+  ) async {
     final rawJson = await ApiClient.instance.post(
       ApiConstants.setting,
       body: request.toJson(),
@@ -129,19 +136,34 @@ class SettingRepo {
         final currentUser = await UserStorage.instance.getUser();
 
         final updatedUser = LoginResponse(
-          id: settingData.id.isNotEmpty ? settingData.id : (currentUser?.id ?? ''),
-          email: settingData.email.isNotEmpty ? settingData.email : (currentUser?.email ?? ''),
-          firstName: settingData.firstName.isNotEmpty ? settingData.firstName : (currentUser?.firstName ?? ''),
-          lastName: settingData.lastName.isNotEmpty ? settingData.lastName : (currentUser?.lastName ?? ''),
+          id: settingData.id.isNotEmpty
+              ? settingData.id
+              : (currentUser?.id ?? ''),
+          email: settingData.email.isNotEmpty
+              ? settingData.email
+              : (currentUser?.email ?? ''),
+          firstName: settingData.firstName.isNotEmpty
+              ? settingData.firstName
+              : (currentUser?.firstName ?? ''),
+          lastName: settingData.lastName.isNotEmpty
+              ? settingData.lastName
+              : (currentUser?.lastName ?? ''),
           fullName: settingData.fullName ?? currentUser?.fullName,
-          username: settingData.username.isNotEmpty ? settingData.username : (currentUser?.username ?? ''),
+          username: settingData.username.isNotEmpty
+              ? settingData.username
+              : (currentUser?.username ?? ''),
           phone: settingData.phone ?? currentUser?.phone,
           cellphone: settingData.cellphone ?? currentUser?.cellphone,
           isConfirmed: settingData.isConfirmed,
           isDeleted: settingData.isDeleted ?? currentUser?.isDeleted,
           password: settingData.password ?? currentUser?.password,
-          isPremiumMember: settingData.isPremiumMember ?? currentUser?.isPremiumMember ?? false,
-          premiumMembershipValidUntil: settingData.premiumMembershipValidUntil ?? currentUser?.premiumMembershipValidUntil,
+          isPremiumMember:
+              settingData.isPremiumMember ??
+              currentUser?.isPremiumMember ??
+              false,
+          premiumMembershipValidUntil:
+              settingData.premiumMembershipValidUntil ??
+              currentUser?.premiumMembershipValidUntil,
           roleName: settingData.roleName ?? currentUser?.roleName,
           clientName: settingData.clientName ?? currentUser?.clientName,
           clientId: settingData.clientId ?? currentUser?.clientId,
@@ -151,10 +173,13 @@ class SettingRepo {
           weight: settingData.weight ?? currentUser?.weight,
           age: settingData.age ?? currentUser?.age,
           isSubscribed: settingData.isSubscribed ?? currentUser?.isSubscribed,
-          favouriteClients: settingData.favouriteClients ?? currentUser?.favouriteClients,
-          publicUserSettings: settingData.publicUserSettings
-              ?.map((e) => PublicUserSettings(key: e.key, value: e.value))
-              .toList() ?? currentUser?.publicUserSettings,
+          favouriteClients:
+              settingData.favouriteClients ?? currentUser?.favouriteClients,
+          publicUserSettings:
+              settingData.publicUserSettings
+                  ?.map((e) => PublicUserSettings(key: e.key, value: e.value))
+                  .toList() ??
+              currentUser?.publicUserSettings,
         );
 
         await UserStorage.instance.saveUser(updatedUser);

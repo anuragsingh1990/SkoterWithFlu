@@ -50,8 +50,9 @@ ImageProvider getProfileImageProvider(LoginResponse? user) {
   }
 
   try {
-    final cleanBase64 =
-        imagePath.contains(',') ? imagePath.split(',').last : imagePath;
+    final cleanBase64 = imagePath.contains(',')
+        ? imagePath.split(',').last
+        : imagePath;
     final bytes = base64Decode(cleanBase64);
     return MemoryImage(bytes);
   } catch (_) {
@@ -95,12 +96,8 @@ class _DashboardViewState extends State<_DashboardView> {
     final userId = user?.id ?? "0";
     if (mounted) {
       context.read<DashboardBloc>().add(
-            FetchDashboardDataEvent(
-              userId: userId,
-              lat: 59.9139,
-              lng: 10.7522,
-            ),
-          );
+        FetchDashboardDataEvent(userId: userId, lat: 59.9139, lng: 10.7522),
+      );
     }
   }
 
@@ -108,213 +105,247 @@ class _DashboardViewState extends State<_DashboardView> {
   List<Widget> _buildPages(DashboardState state) {
     return [
       ListView(
-      padding: EdgeInsets.zero,
-      children: [
-        const _DashboardHeader(),
-        const SizedBox(height: 20),
-        const _UserProfileCard(),
-        const SizedBox(height: 20),
+        padding: EdgeInsets.zero,
+        children: [
+          const _DashboardHeader(),
+          const SizedBox(height: 20),
+          const _UserProfileCard(),
+          const SizedBox(height: 20),
 
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Row(
-            children: [
-              Expanded(
-                flex: 3, // 60%
-                child: Card(
-                  margin: EdgeInsets.zero,
-                  child: SizedBox(
-                    height: 100,
-                    child: Center(child: AppText.heading('Ride Stats')),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                flex: 2, // 40%
-                child: Card(
-                  margin: EdgeInsets.zero,
-                  child: SizedBox(
-                    height: 100,
-                    child: Center(child: AppText.heading('Earnings')),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-
-        const SizedBox(height: 20),
-
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Row(
-            children: [
-              Expanded(
-                flex: 1, // 50%
-                child: Card(
-                  margin: EdgeInsets.zero,
-                  child: SizedBox(
-                    height: 100,
-                    child: Center(child: AppText.label('Purchase')),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                flex: 1, // 50%
-                child: Card(
-                  margin: EdgeInsets.zero,
-                  child: SizedBox(
-                    height: 100,
-                    child: Center(child: AppText.label(state.isActiveMember ? 'Premium\nMember' : 'Upgrade\nMembership')),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                flex: 1, // 50%
-                child: Card(
-                  margin: EdgeInsets.zero,
-                  child: SizedBox(
-                    height: 100,
-                    child: Center(child: AppText.label('Rides')),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                flex: 1, // 50%
-                child: Card(
-                  margin: EdgeInsets.zero,
-                  child: SizedBox(
-                    height: 100,
-                    child: Center(child: AppText.label('Safety Info')),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 20),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Card(
-            margin: EdgeInsets.zero,
-            child: SizedBox(
-              width: double.infinity,
-              height: 100,
-              child: Column(
-                children: [
-                  const SizedBox(height: 12),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(left: 16),
-                        child: AppText.heading("Friends", color: AppColors.textColor),
-                      ),
-                      Row(
-                        children: [
-                          AppText.subHeading("See All", color: AppColors.primary),
-                          Icon(Icons.arrow_right, color: AppColors.primary)
-                        ],
-                      )
-                    ],
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 16),
-                    child: Row(
-                      children: [
-                        const SizedBox(
-                          width: 48,
-                          height: 48,
-                          child: Image(
-                            image: AssetImage('assets/images/plus_dotted.png'),
-                            fit: BoxFit.contain,
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        SizedBox(
-                          width: 48 + 32 * 2, // diameter + offset * (count - 1) = 112
-                          height: 48,
-                          child: Stack(
-                            children: List.generate(3, (i) {
-                              return Positioned(
-                                left: i * 32.0, // smaller than 48 = overlap
-                                child: Container(
-                                  padding: const EdgeInsets.all(2), // white ring between avatars
-                                  decoration: const BoxDecoration(
-                                    color: Colors.white,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: const CircleAvatar(
-                                    radius: 22,
-                                    backgroundImage: AssetImage('assets/images/user_profile.png'),
-                                  ),
-                                ),
-                              );
-                            }),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        AppText.subHeading("- ${state.friendCount} Friends${state.pendingFriendRequests > 0 ? ' (${state.pendingFriendRequests} pending)' : ''}", color: AppColors.primary),
-                      ],
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
+              children: [
+                Expanded(
+                  flex: 3, // 60%
+                  child: Card(
+                    margin: EdgeInsets.zero,
+                    child: SizedBox(
+                      height: 100,
+                      child: Center(child: AppText.heading('Ride Stats')),
                     ),
                   ),
-                ],
-              ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  flex: 2, // 40%
+                  child: Card(
+                    margin: EdgeInsets.zero,
+                    child: SizedBox(
+                      height: 100,
+                      child: Center(child: AppText.heading('Earnings')),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Card(
-            margin: EdgeInsets.zero,
-            child: SizedBox(
-              width: double.infinity,
-              height: 120,
-              child: Column(
-                children: [
-                  const SizedBox(height: 12),
-                  AppText.heading("Recent Activity", color: AppColors.textColor),
-                  const SizedBox(height: 8),
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Card(
-                      margin: EdgeInsets.zero,
+
+          const SizedBox(height: 20),
+
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
+              children: [
+                Expanded(
+                  flex: 1, // 50%
+                  child: Card(
+                    margin: EdgeInsets.zero,
+                    child: SizedBox(
+                      height: 100,
+                      child: Center(child: AppText.label('Purchase')),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  flex: 1, // 50%
+                  child: Card(
+                    margin: EdgeInsets.zero,
+                    child: SizedBox(
+                      height: 100,
+                      child: Center(
+                        child: AppText.label(
+                          state.isActiveMember
+                              ? 'Premium\nMember'
+                              : 'Upgrade\nMembership',
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  flex: 1, // 50%
+                  child: Card(
+                    margin: EdgeInsets.zero,
+                    child: SizedBox(
+                      height: 100,
+                      child: Center(child: AppText.label('Rides')),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  flex: 1, // 50%
+                  child: Card(
+                    margin: EdgeInsets.zero,
+                    child: SizedBox(
+                      height: 100,
+                      child: Center(child: AppText.label('Safety Info')),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Card(
+              margin: EdgeInsets.zero,
+              child: SizedBox(
+                width: double.infinity,
+                height: 100,
+                child: Column(
+                  children: [
+                    const SizedBox(height: 12),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(left: 16),
+                          child: AppText.heading(
+                            "Friends",
+                            color: AppColors.textColor,
+                          ),
+                        ),
+                        Row(
+                          children: [
+                            AppText.subHeading(
+                              "See All",
+                              color: AppColors.primary,
+                            ),
+                            Icon(Icons.arrow_right, color: AppColors.primary),
+                          ],
+                        ),
+                      ],
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 16),
                       child: Row(
                         children: [
                           const SizedBox(
                             width: 48,
                             height: 48,
                             child: Image(
-                              image: AssetImage('assets/images/user_profile.png'),
+                              image: AssetImage(
+                                'assets/images/plus_dotted.png',
+                              ),
                               fit: BoxFit.contain,
                             ),
                           ),
                           const SizedBox(width: 8),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              AppText.subHeading("John Doe", color: AppColors.textColor),
-                              AppText.label("Completed a ride", color: AppColors.subTextColor),
-                            ],
-                          )
+                          SizedBox(
+                            width:
+                                48 +
+                                32 * 2, // diameter + offset * (count - 1) = 112
+                            height: 48,
+                            child: Stack(
+                              children: List.generate(3, (i) {
+                                return Positioned(
+                                  left: i * 32.0, // smaller than 48 = overlap
+                                  child: Container(
+                                    padding: const EdgeInsets.all(
+                                      2,
+                                    ), // white ring between avatars
+                                    decoration: const BoxDecoration(
+                                      color: Colors.white,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: const CircleAvatar(
+                                      radius: 22,
+                                      backgroundImage: AssetImage(
+                                        'assets/images/user_profile.png',
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              }),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          AppText.subHeading(
+                            "- ${state.friendCount} Friends${state.pendingFriendRequests > 0 ? ' (${state.pendingFriendRequests} pending)' : ''}",
+                            color: AppColors.primary,
+                          ),
                         ],
                       ),
                     ),
-                  )
-                ],
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-      ],
-    ),
-    const Center(child: Text('Trails')),
-    const Center(child: Text('Activity')),
-    const Center(child: Text('Calendar')),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Card(
+              margin: EdgeInsets.zero,
+              child: SizedBox(
+                width: double.infinity,
+                height: 120,
+                child: Column(
+                  children: [
+                    const SizedBox(height: 12),
+                    AppText.heading(
+                      "Recent Activity",
+                      color: AppColors.textColor,
+                    ),
+                    const SizedBox(height: 8),
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Card(
+                        margin: EdgeInsets.zero,
+                        child: Row(
+                          children: [
+                            const SizedBox(
+                              width: 48,
+                              height: 48,
+                              child: Image(
+                                image: AssetImage(
+                                  'assets/images/user_profile.png',
+                                ),
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                AppText.subHeading(
+                                  "John Doe",
+                                  color: AppColors.textColor,
+                                ),
+                                AppText.label(
+                                  "Completed a ride",
+                                  color: AppColors.subTextColor,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+      const Center(child: Text('Trails')),
+      const Center(child: Text('Activity')),
+      const Center(child: Text('Calendar')),
     ];
   }
 
@@ -328,7 +359,7 @@ class _DashboardViewState extends State<_DashboardView> {
     return BlocBuilder<DashboardBloc, DashboardState>(
       builder: (context, state) {
         final pages = _buildPages(state);
-        
+
         return Scaffold(
           extendBodyBehindAppBar: true,
           drawer: const AppDrawer(), // the side navigation bar
@@ -376,10 +407,15 @@ class _DashboardViewState extends State<_DashboardView> {
                     alignment: Alignment.topRight,
                     children: [
                       IconButton(
-                        icon: const Icon(Icons.notifications, color: Colors.black87),
+                        icon: const Icon(
+                          Icons.notifications,
+                          color: Colors.black87,
+                        ),
                         onPressed: () {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Notifications tapped')),
+                            const SnackBar(
+                              content: Text('Notifications tapped'),
+                            ),
                           );
                         },
                       ),
@@ -395,7 +431,10 @@ class _DashboardViewState extends State<_DashboardView> {
                             ),
                             child: Text(
                               '${state.unreadCount}',
-                              style: const TextStyle(color: Colors.white, fontSize: 10),
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 10,
+                              ),
                             ),
                           ),
                         ),
@@ -414,7 +453,7 @@ class _DashboardViewState extends State<_DashboardView> {
             onCenterTap: _onStartRide,
           ),
         );
-      }
+      },
     );
   }
 }
@@ -451,16 +490,16 @@ class _UserProfileCardState extends State<_UserProfileCard> {
   Widget build(BuildContext context) {
     final nameFromFirstLast =
         '${_user?.firstName ?? ''} ${_user?.lastName ?? ''}'.trim();
-    final displayName = (_user?.fullName != null &&
-            _user!.fullName!.trim().isNotEmpty)
+    final displayName =
+        (_user?.fullName != null && _user!.fullName!.trim().isNotEmpty)
         ? _user!.fullName!
         : nameFromFirstLast.isNotEmpty
-            ? nameFromFirstLast
-            : (_user?.username.isNotEmpty == true)
-                ? _user!.username
-                : (_user?.email.isNotEmpty == true)
-                    ? _user!.email
-                    : 'John Doe';
+        ? nameFromFirstLast
+        : (_user?.username.isNotEmpty == true)
+        ? _user!.username
+        : (_user?.email.isNotEmpty == true)
+        ? _user!.email
+        : 'John Doe';
 
     final role = (_user?.roleName != null && _user!.roleName!.isNotEmpty)
         ? _user!.roleName!
@@ -503,7 +542,10 @@ class _UserProfileCardState extends State<_UserProfileCard> {
                           ),
                         ),
                         const SizedBox(width: 8),
-                        AppText.subHeading('Date', color: AppColors.subTextColor),
+                        AppText.subHeading(
+                          'Date',
+                          color: AppColors.subTextColor,
+                        ),
                       ],
                     ),
                   ],
@@ -547,10 +589,10 @@ class _DashboardHeaderState extends State<_DashboardHeader> {
         _userName = (user.fullName != null && user.fullName!.trim().isNotEmpty)
             ? user.fullName!
             : nameFromFirstLast.isNotEmpty
-                ? nameFromFirstLast
-                : user.username.isNotEmpty
-                    ? user.username
-                    : user.email;
+            ? nameFromFirstLast
+            : user.username.isNotEmpty
+            ? user.username
+            : user.email;
         _infoLabel = (user.roleName != null && user.roleName!.isNotEmpty)
             ? user.roleName!
             : 'Active Rider';
@@ -728,11 +770,7 @@ class _NavItem extends StatelessWidget {
             color: selected ? _kBlue : _kItemBg,
             borderRadius: BorderRadius.circular(12),
           ),
-          child: Icon(
-            icon,
-            size: 28,
-            color: selected ? Colors.white : _kBlue,
-          ),
+          child: Icon(icon, size: 28, color: selected ? Colors.white : _kBlue),
         ),
       ),
     );
@@ -786,7 +824,8 @@ class _StartRideButton extends StatelessWidget {
                     width: 44,
                     height: 22,
                     fit: BoxFit.contain,
-                    errorBuilder: (context, error, stack) => const SizedBox.shrink(),
+                    errorBuilder: (context, error, stack) =>
+                        const SizedBox.shrink(),
                   ),
                   const Text(
                     'Start\nRide',

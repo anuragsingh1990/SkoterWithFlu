@@ -20,12 +20,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<LoginBloc>(
-          create: (context) => LoginBloc(),
-        ),
-        BlocProvider<SignupBloc>(
-          create: (context) => SignupBloc(),
-        ),
+        BlocProvider<LoginBloc>(create: (context) => LoginBloc()),
+        BlocProvider<SignupBloc>(create: (context) => SignupBloc()),
         BlocProvider<ProfileSettingBloc>(
           create: (context) => ProfileSettingBloc(),
         ),

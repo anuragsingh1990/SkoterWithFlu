@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:realm/realm.dart';
+
 import '../../network/api_constants.dart';
 import '../../database/realm_models.dart';
 import '../repository/dashboard_repository.dart';
@@ -28,7 +29,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
 
     // 1. Perform Realm System Data Sync
     await repository.performSystemDataSync(_realm);
-    
+
     // Stop sync loader
     emit(state.copyWith(isLoadingSync: false));
 
@@ -43,8 +44,17 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
 
     // 2. Fetch all concurrent APIs
     final results = await Future.wait([
-      repository.fetchGlobalNotificationCount(baseUrl, headers, event.lat, event.lng),
-      repository.fetchActivePremiumMembership(membershipBaseUrl, headers, event.userId),
+      repository.fetchGlobalNotificationCount(
+        baseUrl,
+        headers,
+        event.lat,
+        event.lng,
+      ),
+      repository.fetchActivePremiumMembership(
+        membershipBaseUrl,
+        headers,
+        event.userId,
+      ),
       repository.fetchFriendsList(baseUrl, headers),
       repository.fetchFriendRequests(baseUrl, headers),
       repository.registerFcmToken(baseUrl, headers),
@@ -53,13 +63,15 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       repository.fetchSnowConditions(baseUrl, headers, event.lat, event.lng),
     ]);
 
-    emit(state.copyWith(
-      status: DashboardStatus.success,
-      unreadCount: results[0] as int,
-      isActiveMember: results[1] as bool,
-      friendCount: results[2] as int,
-      pendingFriendRequests: results[3] as int,
-    ));
+    emit(
+      state.copyWith(
+        status: DashboardStatus.success,
+        unreadCount: results[0] as int,
+        isActiveMember: results[1] as bool,
+        friendCount: results[2] as int,
+        pendingFriendRequests: results[3] as int,
+      ),
+    );
   }
 
   @override

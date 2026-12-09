@@ -12,9 +12,10 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
       emit(state.copyWith(status: ApiStatus.loading, message: "Loading"));
       try {
         LoginResponse loginResponse = await LoginRepo().login(
-            event.loginRequest!.email!,
-            event.loginRequest!.password!,
-            event.loginRequest!.rememberMe!);
+          event.loginRequest!.email!,
+          event.loginRequest!.password!,
+          event.loginRequest!.rememberMe!,
+        );
         emit(state.copyWith(status: ApiStatus.success, data: loginResponse));
       } catch (e) {
         emit(state.copyWith(status: ApiStatus.failure, message: e.toString()));

@@ -93,10 +93,14 @@ class SettingData {
   String? get profileImage => getSettingValue('Image');
 
   /// Helper boolean getters
-  bool get isScreenAlwaysOn => getSettingValue('ScreenAlwaysOn')?.toLowerCase() == 'true';
-  bool get isSyncOnWifi => getSettingValue('SyncOnWifi')?.toLowerCase() == 'true';
-  bool get isAutoPauseSpeed => getSettingValue('AutoPauseSpeed')?.toLowerCase() == 'true';
-  bool get isEnableSosButton => getSettingValue('EnableSosButton')?.toLowerCase() == 'true';
+  bool get isScreenAlwaysOn =>
+      getSettingValue('ScreenAlwaysOn')?.toLowerCase() == 'true';
+  bool get isSyncOnWifi =>
+      getSettingValue('SyncOnWifi')?.toLowerCase() == 'true';
+  bool get isAutoPauseSpeed =>
+      getSettingValue('AutoPauseSpeed')?.toLowerCase() == 'true';
+  bool get isEnableSosButton =>
+      getSettingValue('EnableSosButton')?.toLowerCase() == 'true';
 
   factory SettingData.fromJson(Map<String, dynamic> json) {
     return SettingData(
@@ -113,7 +117,8 @@ class SettingData {
       createdDate: json['createdDate'] as String?,
       password: json['password'] as String?,
       isPremiumMember: json['isPremiumMember'] as bool?,
-      premiumMembershipValidUntil: json['premiumMembershipValidUntil'] as String?,
+      premiumMembershipValidUntil:
+          json['premiumMembershipValidUntil'] as String?,
       roleName: json['roleName'] as String?,
       roleId: json['roleId'] as String?,
       clientName: json['clientName'] as String?,
@@ -143,43 +148,42 @@ class SettingData {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'email': email,
-        'firstName': firstName,
-        'lastName': lastName,
-        'fullName': fullName,
-        'username': username,
-        'phone': phone,
-        'cellphone': cellphone,
-        'isConfirmed': isConfirmed,
-        'isDeleted': isDeleted,
-        'createdDate': createdDate,
-        'password': password,
-        'isPremiumMember': isPremiumMember,
-        'premiumMembershipValidUntil': premiumMembershipValidUntil,
-        'roleName': roleName,
-        'roleId': roleId,
-        'clientName': clientName,
-        'clientId': clientId,
-        'token': token,
-        'identityToken': identityToken,
-        'gender': gender,
-        'weight': weight,
-        'age': age,
-        'isSubscribed': isSubscribed,
-        'emailType': emailType,
-        'userGroupId': userGroupId,
-        'userResources': userResources,
-        'clientCoordinates': clientCoordinates,
-        'clientLogo': clientLogo,
-        'language': language,
-        'license': license,
-        'serviceAuthenticationToken': serviceAuthenticationToken,
-        'isStakeholderClient': isStakeholderClient,
-        'favouriteClients': favouriteClients,
-        'publicUserSettings':
-            publicUserSettings?.map((e) => e.toJson()).toList(),
-      };
+    'id': id,
+    'email': email,
+    'firstName': firstName,
+    'lastName': lastName,
+    'fullName': fullName,
+    'username': username,
+    'phone': phone,
+    'cellphone': cellphone,
+    'isConfirmed': isConfirmed,
+    'isDeleted': isDeleted,
+    'createdDate': createdDate,
+    'password': password,
+    'isPremiumMember': isPremiumMember,
+    'premiumMembershipValidUntil': premiumMembershipValidUntil,
+    'roleName': roleName,
+    'roleId': roleId,
+    'clientName': clientName,
+    'clientId': clientId,
+    'token': token,
+    'identityToken': identityToken,
+    'gender': gender,
+    'weight': weight,
+    'age': age,
+    'isSubscribed': isSubscribed,
+    'emailType': emailType,
+    'userGroupId': userGroupId,
+    'userResources': userResources,
+    'clientCoordinates': clientCoordinates,
+    'clientLogo': clientLogo,
+    'language': language,
+    'license': license,
+    'serviceAuthenticationToken': serviceAuthenticationToken,
+    'isStakeholderClient': isStakeholderClient,
+    'favouriteClients': favouriteClients,
+    'publicUserSettings': publicUserSettings?.map((e) => e.toJson()).toList(),
+  };
 }
 
 class PublicUserSetting {
@@ -195,8 +199,5 @@ class PublicUserSetting {
     );
   }
 
-  Map<String, dynamic> toJson() => {
-        'key': key,
-        'value': value,
-      };
+  Map<String, dynamic> toJson() => {'key': key, 'value': value};
 }

@@ -51,8 +51,9 @@ class SettingRequestModel {
       isSubscribed: json['isSubscribed'] as bool?,
       lastName: json['lastName'] as String?,
       publicUserSettings: (json['publicUserSettings'] as List<dynamic>?)
-          ?.map((e) =>
-              PublicUserSettingRequest.fromJson(e as Map<String, dynamic>))
+          ?.map(
+            (e) => PublicUserSettingRequest.fromJson(e as Map<String, dynamic>),
+          )
           .toList(),
       token: json['token'] as String?,
       userGroupId: json['userGroupId'] as String?,
@@ -62,24 +63,23 @@ class SettingRequestModel {
   }
 
   Map<String, dynamic> toJson() => {
-        'age': age,
-        'email': email,
-        'favouriteClients': favouriteClients,
-        'firstName': firstName,
-        'fullName': fullName,
-        'gender': gender,
-        'id': id,
-        'isConfirmed': isConfirmed,
-        'isDeleted': isDeleted,
-        'isSubscribed': isSubscribed,
-        'lastName': lastName,
-        'publicUserSettings':
-            publicUserSettings?.map((e) => e.toJson()).toList(),
-        'token': token,
-        'userGroupId': userGroupId,
-        'username': username,
-        'weight': weight,
-      };
+    'age': age,
+    'email': email,
+    'favouriteClients': favouriteClients,
+    'firstName': firstName,
+    'fullName': fullName,
+    'gender': gender,
+    'id': id,
+    'isConfirmed': isConfirmed,
+    'isDeleted': isDeleted,
+    'isSubscribed': isSubscribed,
+    'lastName': lastName,
+    'publicUserSettings': publicUserSettings?.map((e) => e.toJson()).toList(),
+    'token': token,
+    'userGroupId': userGroupId,
+    'username': username,
+    'weight': weight,
+  };
 }
 
 class PublicUserSettingRequest {
@@ -95,8 +95,5 @@ class PublicUserSettingRequest {
     );
   }
 
-  Map<String, dynamic> toJson() => {
-        'key': key,
-        'value': value,
-      };
+  Map<String, dynamic> toJson() => {'key': key, 'value': value};
 }

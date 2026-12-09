@@ -55,11 +55,12 @@ class LoginResponse {
     final dataMap = json['data'] is Map<String, dynamic>
         ? json['data'] as Map<String, dynamic>
         : json['result'] is Map<String, dynamic>
-            ? json['result'] as Map<String, dynamic>
-            : json;
+        ? json['result'] as Map<String, dynamic>
+        : json;
     return LoginResponse(
       id: dataMap['id'] as String? ?? '',
-      email: dataMap['email'] as String? ?? dataMap['username'] as String? ?? '',
+      email:
+          dataMap['email'] as String? ?? dataMap['username'] as String? ?? '',
       firstName: dataMap['firstName'] as String? ?? '',
       lastName: dataMap['lastName'] as String? ?? '',
       fullName: dataMap['fullName'] as String?,
@@ -70,7 +71,8 @@ class LoginResponse {
       isDeleted: dataMap['isDeleted'] as bool?,
       password: dataMap['password'] as String?,
       isPremiumMember: dataMap['isPremiumMember'] as bool? ?? false,
-      premiumMembershipValidUntil: dataMap['premiumMembershipValidUntil'] as String?,
+      premiumMembershipValidUntil:
+          dataMap['premiumMembershipValidUntil'] as String?,
       roleName: dataMap['roleName'] as String?,
       clientName: dataMap['clientName'] as String?,
       clientId: dataMap['clientId'] as String?,
@@ -113,8 +115,7 @@ class LoginResponse {
     'age': age,
     'isSubscribed': isSubscribed,
     'favouriteClients': favouriteClients,
-    'publicUserSettings':
-    publicUserSettings?.map((e) => e.toJson()).toList(),
+    'publicUserSettings': publicUserSettings?.map((e) => e.toJson()).toList(),
   };
 }
 
@@ -132,8 +133,5 @@ class PublicUserSettings {
     );
   }
 
-  Map<String, dynamic> toJson() => {
-    'key': key,
-    'value': value,
-  };
+  Map<String, dynamic> toJson() => {'key': key, 'value': value};
 }

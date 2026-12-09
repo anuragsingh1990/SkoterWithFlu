@@ -71,10 +71,7 @@ class _AppTextFieldState extends State<AppTextField> {
           autovalidateMode: widget.autovalidateMode,
           obscureText: _obscure,
           cursorColor: AppTextField._textColor,
-          style: const TextStyle(
-            color: AppTextField._textColor,
-            fontSize: 16,
-          ),
+          style: const TextStyle(color: AppTextField._textColor, fontSize: 16),
           decoration: InputDecoration(
             hintText: widget.hint,
             hintStyle: const TextStyle(
@@ -100,14 +97,14 @@ class _AppTextFieldState extends State<AppTextField> {
             ),
             suffixIcon: widget.isPassword
                 ? IconButton(
-              icon: Icon(
-                _obscure
-                    ? Icons.visibility_off_outlined
-                    : Icons.visibility_outlined,
-                color: AppTextField._hintColor,
-              ),
-              onPressed: () => setState(() => _obscure = !_obscure),
-            )
+                    icon: Icon(
+                      _obscure
+                          ? Icons.visibility_off_outlined
+                          : Icons.visibility_outlined,
+                      color: AppTextField._hintColor,
+                    ),
+                    onPressed: () => setState(() => _obscure = !_obscure),
+                  )
                 : null,
           ),
         ),

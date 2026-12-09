@@ -33,17 +33,18 @@ class DashboardState extends Equatable {
       unreadCount: unreadCount ?? this.unreadCount,
       isActiveMember: isActiveMember ?? this.isActiveMember,
       friendCount: friendCount ?? this.friendCount,
-      pendingFriendRequests: pendingFriendRequests ?? this.pendingFriendRequests,
+      pendingFriendRequests:
+          pendingFriendRequests ?? this.pendingFriendRequests,
     );
   }
 
   @override
   List<Object?> get props => [
-        status,
-        isLoadingSync,
-        unreadCount,
-        isActiveMember,
-        friendCount,
-        pendingFriendRequests,
-      ];
+    status,
+    isLoadingSync,
+    unreadCount,
+    isActiveMember,
+    friendCount,
+    pendingFriendRequests,
+  ];
 }

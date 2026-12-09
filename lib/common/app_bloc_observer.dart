@@ -6,7 +6,9 @@ class AppBlocObserver extends BlocObserver {
   void onChange(BlocBase bloc, Change change) {
     super.onChange(bloc, change);
     if (kDebugMode) {
-      debugPrint('[BLOC_CHANGE] ${bloc.runtimeType}\nFrom: ${change.currentState}\nTo: ${change.nextState}');
+      debugPrint(
+        '[BLOC_CHANGE] ${bloc.runtimeType}\nFrom: ${change.currentState}\nTo: ${change.nextState}',
+      );
     }
   }
 

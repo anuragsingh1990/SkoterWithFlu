@@ -1,7 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+
 import '../storage/user_storage.dart';
 import 'api_constants.dart';
 
@@ -11,8 +13,8 @@ class ApiClient {
   ApiClient._internal();
 
   Map<String, String> get _headers => {
-        'Content-Type': 'application/json; charset=UTF-8',
-      };
+    'Content-Type': 'application/json; charset=UTF-8',
+  };
 
   Future<dynamic> post(
     String endpoint, {
@@ -39,7 +41,12 @@ class ApiClient {
         body: jsonBody,
       );
       stopwatch.stop();
-      return _handleResponse('POST', url.toString(), response, stopwatch.elapsedMilliseconds);
+      return _handleResponse(
+        'POST',
+        url.toString(),
+        response,
+        stopwatch.elapsedMilliseconds,
+      );
     } catch (e, stackTrace) {
       stopwatch.stop();
       _logError('POST', url.toString(), e, stackTrace);
@@ -47,10 +54,7 @@ class ApiClient {
     }
   }
 
-  Future<dynamic> get(
-    String endpoint, {
-    Map<String, String>? headers,
-  }) async {
+  Future<dynamic> get(String endpoint, {Map<String, String>? headers}) async {
     final url = Uri.parse('${ApiConstants.baseUrl}$endpoint');
     final token = await UserStorage.instance.getToken();
     final combinedHeaders = {
@@ -64,12 +68,14 @@ class ApiClient {
     _logRequest('GET', url.toString(), combinedHeaders, null);
 
     try {
-      final response = await http.get(
-        url,
-        headers: combinedHeaders,
-      );
+      final response = await http.get(url, headers: combinedHeaders);
       stopwatch.stop();
-      return _handleResponse('GET', url.toString(), response, stopwatch.elapsedMilliseconds);
+      return _handleResponse(
+        'GET',
+        url.toString(),
+        response,
+        stopwatch.elapsedMilliseconds,
+      );
     } catch (e, stackTrace) {
       stopwatch.stop();
       _logError('GET', url.toString(), e, stackTrace);
@@ -110,7 +116,8 @@ class ApiClient {
     );
     request.files.add(multipartFile);
 
-    final boundary = request.headers['content-type']?.split('boundary=').last ??
+    final boundary =
+        request.headers['content-type']?.split('boundary=').last ??
         '26d0ee2b-dc63-4588-9d08-62ff6fd77f93';
 
     _logMultipartRequest(
@@ -131,7 +138,12 @@ class ApiClient {
       final response = await http.Response.fromStream(streamedResponse);
       stopwatch.stop();
 
-      return _handleResponse('POST', url.toString(), response, stopwatch.elapsedMilliseconds);
+      return _handleResponse(
+        'POST',
+        url.toString(),
+        response,
+        stopwatch.elapsedMilliseconds,
+      );
     } catch (e, stackTrace) {
       stopwatch.stop();
       _logError('POST', url.toString(), e, stackTrace);
@@ -154,7 +166,8 @@ class ApiClient {
       try {
         final decoded = jsonDecode(response.body);
         if (decoded is Map<String, dynamic>) {
-          final message = decoded['message'] ?? decoded['error'] ?? response.body;
+          final message =
+              decoded['message'] ?? decoded['error'] ?? response.body;
           throw Exception(message);
         }
         throw Exception(response.body);
@@ -166,7 +179,11 @@ class ApiClient {
   }
 
   void _logRequest(
-      String method, String url, Map<String, String> headers, String? body) {
+    String method,
+    String url,
+    Map<String, String> headers,
+    String? body,
+  ) {
     if (kDebugMode) {
       debugPrint(' --> $method $url');
       headers.forEach((key, value) {
@@ -199,7 +216,9 @@ class ApiClient {
         debugPrint(' $key: $value');
       });
       debugPrint(' --$boundary');
-      debugPrint(' Content-Disposition: form-data; name="$fileFieldName"; filename="$filename"');
+      debugPrint(
+        ' Content-Disposition: form-data; name="$fileFieldName"; filename="$filename"',
+      );
       debugPrint(' Content-Type: image/*');
       debugPrint(' Content-Length: $fileLength');
       debugPrint(' ');
@@ -215,7 +234,11 @@ class ApiClient {
   }
 
   void _logResponse(
-      String method, String url, http.Response response, int elapsedMs) {
+    String method,
+    String url,
+    http.Response response,
+    int elapsedMs,
+  ) {
     if (kDebugMode) {
       final statusLine = response.statusCode == 200
           ? '200 OK'
@@ -226,9 +249,11 @@ class ApiClient {
         if (key.toLowerCase() != 'content-length') {
           final formattedKey = key
               .split('-')
-              .map((part) => part.isNotEmpty
-                  ? '${part[0].toUpperCase()}${part.substring(1)}'
-                  : '')
+              .map(
+                (part) => part.isNotEmpty
+                    ? '${part[0].toUpperCase()}${part.substring(1)}'
+                    : '',
+              )
               .join('-');
           debugPrint(' $formattedKey: $value');
         }
@@ -239,7 +264,11 @@ class ApiClient {
   }
 
   void _logError(
-      String method, String url, Object error, StackTrace stackTrace) {
+    String method,
+    String url,
+    Object error,
+    StackTrace stackTrace,
+  ) {
     if (kDebugMode) {
       debugPrint(' <-- $method ERROR $url');
       debugPrint(' Exception: $error');

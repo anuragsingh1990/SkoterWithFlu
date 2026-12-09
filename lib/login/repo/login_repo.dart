@@ -5,7 +5,11 @@ import '../model/login_request_model.dart';
 import '../model/login_response_model.dart';
 
 class LoginRepo {
-  Future<LoginResponse> login(String email, String password, bool rememberMe) async {
+  Future<LoginResponse> login(
+    String email,
+    String password,
+    bool rememberMe,
+  ) async {
     final body = LoginRequest(
       email: email,
       password: password,

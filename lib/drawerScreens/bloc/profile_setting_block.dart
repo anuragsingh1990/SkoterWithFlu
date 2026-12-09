@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../common/api_state.dart';
 import '../event/profile_setting_event.dart';
 import '../repo/setting_repo.dart';
@@ -35,12 +36,7 @@ class ProfileSettingBloc
           );
         }
       } catch (e) {
-        emit(
-          state.copyWith(
-            status: ApiStatus.failure,
-            message: e.toString(),
-          ),
-        );
+        emit(state.copyWith(status: ApiStatus.failure, message: e.toString()));
       }
     });
 
@@ -61,7 +57,8 @@ class ProfileSettingBloc
             state.copyWith(
               status: ApiStatus.success,
               data: response,
-              message: response.message ?? "Profile picture updated successfully!",
+              message:
+                  response.message ?? "Profile picture updated successfully!",
             ),
           );
         } else {
@@ -73,12 +70,7 @@ class ProfileSettingBloc
           );
         }
       } catch (e) {
-        emit(
-          state.copyWith(
-            status: ApiStatus.failure,
-            message: e.toString(),
-          ),
-        );
+        emit(state.copyWith(status: ApiStatus.failure, message: e.toString()));
       }
     });
   }

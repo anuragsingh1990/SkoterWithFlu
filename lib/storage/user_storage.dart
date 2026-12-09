@@ -5,7 +5,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../login/model/login_response_model.dart';
 
-
 class UserStorage {
   UserStorage._();
   static final UserStorage instance = UserStorage._();

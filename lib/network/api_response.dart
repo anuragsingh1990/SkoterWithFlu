@@ -37,10 +37,10 @@ class ApiResponse<T> {
   }
 
   Map<String, dynamic> toJson(Object? Function(T? value) toJsonT) => {
-        'success': success,
-        'message': message,
-        'data': data != null ? toJsonT(data) : null,
-        'statusCode': statusCode,
-        'totalItems': totalItems,
-      };
+    'success': success,
+    'message': message,
+    'data': data != null ? toJsonT(data) : null,
+    'statusCode': statusCode,
+    'totalItems': totalItems,
+  };
 }

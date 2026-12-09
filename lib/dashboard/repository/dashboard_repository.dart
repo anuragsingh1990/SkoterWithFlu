@@ -1,13 +1,18 @@
 import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:realm/realm.dart';
+
 import '../../network/api_constants.dart';
 import '../../database/realm_models.dart';
 
 class DashboardRepository {
   // 1. FCM Token Registration
-  Future<void> registerFcmToken(String baseUrl, Map<String, String> headers) async {
+  Future<void> registerFcmToken(
+    String baseUrl,
+    Map<String, String> headers,
+  ) async {
     try {
       const token = "mock_device_push_token_here";
       final response = await http.post(
@@ -22,7 +27,12 @@ class DashboardRepository {
   }
 
   // 2. Global Notification Unread Count
-  Future<int> fetchGlobalNotificationCount(String baseUrl, Map<String, String> headers, double lat, double lng) async {
+  Future<int> fetchGlobalNotificationCount(
+    String baseUrl,
+    Map<String, String> headers,
+    double lat,
+    double lng,
+  ) async {
     try {
       final response = await http.get(
         Uri.parse('$baseUrl${ApiConstants.unreadNotificationCount(lat, lng)}'),
@@ -40,10 +50,16 @@ class DashboardRepository {
   }
 
   // 3. Active Premium Membership
-  Future<bool> fetchActivePremiumMembership(String membershipBaseUrl, Map<String, String> headers, String userId) async {
+  Future<bool> fetchActivePremiumMembership(
+    String membershipBaseUrl,
+    Map<String, String> headers,
+    String userId,
+  ) async {
     try {
       final response = await http.get(
-        Uri.parse('$membershipBaseUrl${ApiConstants.activePremiumMembership(userId)}'),
+        Uri.parse(
+          '$membershipBaseUrl${ApiConstants.activePremiumMembership(userId)}',
+        ),
         headers: headers,
       );
       debugPrint("API 3 [Premium Membership]: Status ${response.statusCode}");
@@ -58,7 +74,11 @@ class DashboardRepository {
   }
 
   // 4. User Dashboard (Feeds & Stats)
-  Future<void> fetchUserDashboardWorkouts(String baseUrl, Map<String, String> headers, String userId) async {
+  Future<void> fetchUserDashboardWorkouts(
+    String baseUrl,
+    Map<String, String> headers,
+    String userId,
+  ) async {
     try {
       final response = await http.get(
         Uri.parse('$baseUrl${ApiConstants.userWorkouts(userId)}'),
@@ -71,7 +91,10 @@ class DashboardRepository {
   }
 
   // 5. Club Events
-  Future<void> fetchClubEvents(String baseUrl, Map<String, String> headers) async {
+  Future<void> fetchClubEvents(
+    String baseUrl,
+    Map<String, String> headers,
+  ) async {
     try {
       final response = await http.get(
         Uri.parse('$baseUrl${ApiConstants.clubEvents}'),
@@ -84,7 +107,10 @@ class DashboardRepository {
   }
 
   // 6. Friends List
-  Future<int> fetchFriendsList(String baseUrl, Map<String, String> headers) async {
+  Future<int> fetchFriendsList(
+    String baseUrl,
+    Map<String, String> headers,
+  ) async {
     try {
       final response = await http.get(
         Uri.parse('$baseUrl${ApiConstants.friends}'),
@@ -102,7 +128,10 @@ class DashboardRepository {
   }
 
   // 7. Friend Requests
-  Future<int> fetchFriendRequests(String baseUrl, Map<String, String> headers) async {
+  Future<int> fetchFriendRequests(
+    String baseUrl,
+    Map<String, String> headers,
+  ) async {
     try {
       final response = await http.get(
         Uri.parse('$baseUrl${ApiConstants.friendRequests}'),
@@ -111,7 +140,9 @@ class DashboardRepository {
       debugPrint("API 7 [Friend Requests]: Status ${response.statusCode}");
       if (response.statusCode == 200) {
         final List data = jsonDecode(response.body);
-        final incoming = data.where((req) => req['isIncoming'] == true).toList();
+        final incoming = data
+            .where((req) => req['isIncoming'] == true)
+            .toList();
         return incoming.length;
       }
     } catch (e) {
@@ -121,7 +152,12 @@ class DashboardRepository {
   }
 
   // 8. Snow Conditions
-  Future<void> fetchSnowConditions(String baseUrl, Map<String, String> headers, double lat, double lng) async {
+  Future<void> fetchSnowConditions(
+    String baseUrl,
+    Map<String, String> headers,
+    double lat,
+    double lng,
+  ) async {
     try {
       final response = await http.get(
         Uri.parse('$baseUrl${ApiConstants.snowConditions(lat, lng)}'),
@@ -141,20 +177,36 @@ class DashboardRepository {
       try {
         await Future.delayed(const Duration(seconds: 2)); // Mock API delay
         final mockClubsFromServer = [
-          Client(1, 'Oslo Snowmobile Club', latitude: 59.9139, longitude: 10.7522, geofenceData: 'polygons...'),
-          Client(2, 'Tromsø Riders', latitude: 69.6492, longitude: 18.9553, geofenceData: 'polygons...'),
+          Client(
+            1,
+            'Oslo Snowmobile Club',
+            latitude: 59.9139,
+            longitude: 10.7522,
+            geofenceData: 'polygons...',
+          ),
+          Client(
+            2,
+            'Tromsø Riders',
+            latitude: 69.6492,
+            longitude: 18.9553,
+            geofenceData: 'polygons...',
+          ),
         ];
         realm.write(() {
           realm.addAll(mockClubsFromServer);
         });
-        debugPrint("Successfully saved ${mockClubsFromServer.length} clubs to Realm for offline geofencing.");
+        debugPrint(
+          "Successfully saved ${mockClubsFromServer.length} clubs to Realm for offline geofencing.",
+        );
         return true;
       } catch (e) {
         debugPrint("Error syncing clubs: $e");
         return false;
       }
     } else {
-      debugPrint("Offline-First: Found ${allClients.length} clubs in Realm. Skipping system-data download.");
+      debugPrint(
+        "Offline-First: Found ${allClients.length} clubs in Realm. Skipping system-data download.",
+      );
       return false;
     }
   }

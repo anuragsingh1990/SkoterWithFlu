@@ -7,22 +7,14 @@ class ApiState<T> extends Equatable {
   final T? data;
   final String? message;
 
-  const ApiState({
-    this.status = ApiStatus.initial,
-    this.data,
-    this.message,
-  });
+  const ApiState({this.status = ApiStatus.initial, this.data, this.message});
 
   bool get isInitial => status == ApiStatus.initial;
   bool get isLoading => status == ApiStatus.loading;
   bool get isSuccess => status == ApiStatus.success;
   bool get isFailure => status == ApiStatus.failure;
 
-  ApiState<T> copyWith({
-    ApiStatus? status,
-    T? data,
-    String? message,
-  }) {
+  ApiState<T> copyWith({ApiStatus? status, T? data, String? message}) {
     return ApiState<T>(
       status: status ?? this.status,
       data: data ?? this.data,

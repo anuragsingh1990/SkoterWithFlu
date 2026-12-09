@@ -76,7 +76,6 @@ class _AppDrawerState extends State<AppDrawer> {
           ),
 
           // ---------- Menu items ----------
-
           ListTile(
             leading: const Icon(Icons.settings_outlined),
             title: const Text('Settings'),
@@ -100,7 +99,6 @@ class _AppDrawerState extends State<AppDrawer> {
           ),
 
           const Spacer(), // pushes Logout to the bottom
-
           // ---------- Logout ----------
           const Divider(height: 1),
           ListTile(

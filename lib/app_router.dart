@@ -4,6 +4,7 @@ import 'login/first_login_screen.dart';
 import 'login/login_screen.dart';
 import 'login/signup_screen.dart';
 import 'splash_screen.dart';
+
 import 'package:go_router/go_router.dart';
 
 /// All route paths in one place. Never type raw strings in widgets.

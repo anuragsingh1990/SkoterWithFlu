@@ -47,7 +47,9 @@ class _SplashScreenState extends State<SplashScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Image(
-              image: AssetImage('assets/images/ic_skotersverige_logo_white.png'),
+              image: AssetImage(
+                'assets/images/ic_skotersverige_logo_white.png',
+              ),
               width: 120,
               height: 120,
               fit: BoxFit.contain,

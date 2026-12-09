@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../app_text.dart';
 
 /// A reusable setting tile item representing one row.
@@ -76,20 +77,14 @@ class AppSettingTile extends StatelessWidget {
               children: [
                 // 1. Left Title using AppText
                 Expanded(
-                  child: AppText.label(
-                    title,
-                    color: titleColor ?? Colors.grey,
-                  ),
+                  child: AppText.label(title, color: titleColor ?? Colors.grey),
                 ),
 
                 const SizedBox(width: 12),
 
                 // 2. Right Value Text using AppText
                 if (value != null && value!.isNotEmpty) ...[
-                  AppText.label(
-                    value!,
-                    color: valueColor ?? Colors.grey,
-                  ),
+                  AppText.label(value!, color: valueColor ?? Colors.grey),
                   const SizedBox(width: 12),
                 ],
 

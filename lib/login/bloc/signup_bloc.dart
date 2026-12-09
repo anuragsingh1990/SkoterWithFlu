@@ -12,7 +12,9 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
       if (event.signupRequest == null) return;
       emit(state.copyWith(status: ApiStatus.loading, message: "Signing up..."));
       try {
-        LoginResponse response = await SignupRepo().signup(event.signupRequest!);
+        LoginResponse response = await SignupRepo().signup(
+          event.signupRequest!,
+        );
         emit(state.copyWith(status: ApiStatus.success, data: response));
       } catch (e) {
         emit(state.copyWith(status: ApiStatus.failure, message: e.toString()));

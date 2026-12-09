@@ -14,15 +14,19 @@ class SignupRepo {
     try {
       final parsedUser = LoginResponse.fromJson(responseData);
 
-      final firstName =
-          parsedUser.firstName.isNotEmpty ? parsedUser.firstName : request.firstName;
-      final lastName =
-          parsedUser.lastName.isNotEmpty ? parsedUser.lastName : request.lastName;
-      final fullName = (parsedUser.fullName != null && parsedUser.fullName!.isNotEmpty)
+      final firstName = parsedUser.firstName.isNotEmpty
+          ? parsedUser.firstName
+          : request.firstName;
+      final lastName = parsedUser.lastName.isNotEmpty
+          ? parsedUser.lastName
+          : request.lastName;
+      final fullName =
+          (parsedUser.fullName != null && parsedUser.fullName!.isNotEmpty)
           ? parsedUser.fullName!
           : '$firstName $lastName'.trim();
-      final email =
-          parsedUser.email.isNotEmpty ? parsedUser.email : request.email;
+      final email = parsedUser.email.isNotEmpty
+          ? parsedUser.email
+          : request.email;
 
       final user = LoginResponse(
         id: parsedUser.id,

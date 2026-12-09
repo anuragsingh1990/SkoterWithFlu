@@ -41,15 +41,15 @@ class _SignupScreenState extends State<SignupScreen> {
     final lastName = nameParts.length > 1 ? nameParts.sublist(1).join(' ') : '';
 
     context.read<SignupBloc>().add(
-          SignupReqEvent(
-            signupRequest: SignupRequestModel(
-              firstName: firstName,
-              lastName: lastName,
-              email: _emailController.text.trim(),
-              password: _passwordController.text,
-            ),
-          ),
-        );
+      SignupReqEvent(
+        signupRequest: SignupRequestModel(
+          firstName: firstName,
+          lastName: lastName,
+          email: _emailController.text.trim(),
+          password: _passwordController.text,
+        ),
+      ),
+    );
   }
 
   @override
@@ -167,7 +167,9 @@ class _SignupScreenState extends State<SignupScreen> {
                                 foregroundColor: Colors.white,
                                 backgroundColor: Colors.white.withOpacity(0.10),
                                 side: const BorderSide(
-                                    color: Colors.white, width: 2),
+                                  color: Colors.white,
+                                  width: 2,
+                                ),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),
                                 ),

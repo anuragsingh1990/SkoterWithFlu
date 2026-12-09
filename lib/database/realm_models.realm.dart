@@ -43,7 +43,8 @@ class Client extends _Client with RealmEntity, RealmObjectBase, RealmObject {
       RealmObjectBase.set(this, 'description', value);
 
   @override
-  double? get latitude => RealmObjectBase.get<double>(this, 'latitude') as double?;
+  double? get latitude =>
+      RealmObjectBase.get<double>(this, 'latitude') as double?;
   @override
   set latitude(double? value) => RealmObjectBase.set(this, 'latitude', value);
 

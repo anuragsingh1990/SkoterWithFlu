@@ -224,7 +224,10 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
             child: Wrap(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.photo_library_outlined, color: Colors.blue),
+                  leading: const Icon(
+                    Icons.photo_library_outlined,
+                    color: Colors.blue,
+                  ),
                   title: const Text('Choose from Gallery'),
                   onTap: () {
                     Navigator.pop(context);
@@ -232,7 +235,10 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
                   },
                 ),
                 ListTile(
-                  leading: const Icon(Icons.camera_alt_outlined, color: Colors.blue),
+                  leading: const Icon(
+                    Icons.camera_alt_outlined,
+                    color: Colors.blue,
+                  ),
                   title: const Text('Take a Photo'),
                   onTap: () {
                     Navigator.pop(context);
@@ -267,9 +273,8 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to pick image: $e')),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Failed to pick image: $e')));
       }
     }
   }
@@ -278,20 +283,19 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
     if (_user == null || _user!.id.isEmpty) return;
 
     context.read<ProfileSettingBloc>().add(
-          UploadProfileImageEvent(
-            userId: _user!.id,
-            imageFile: imageFile,
-          ),
-        );
+      UploadProfileImageEvent(userId: _user!.id, imageFile: imageFile),
+    );
   }
 
   void _showEditNameDialog() {
     if (_user == null) return;
 
-    final firstNameController =
-        TextEditingController(text: _user?.firstName ?? '');
-    final lastNameController =
-        TextEditingController(text: _user?.lastName ?? '');
+    final firstNameController = TextEditingController(
+      text: _user?.firstName ?? '',
+    );
+    final lastNameController = TextEditingController(
+      text: _user?.lastName ?? '',
+    );
 
     showDialog(
       context: context,
@@ -356,7 +360,10 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          title: const Text('Age', style: TextStyle(fontWeight: FontWeight.w500)),
+          title: const Text(
+            'Age',
+            style: TextStyle(fontWeight: FontWeight.w500),
+          ),
           content: _WheelSelector(
             initialValue: selectedAge,
             minValue: 1920,
@@ -397,7 +404,10 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          title: const Text('Weight', style: TextStyle(fontWeight: FontWeight.w500)),
+          title: const Text(
+            'Weight',
+            style: TextStyle(fontWeight: FontWeight.w500),
+          ),
           content: _WheelSelector(
             initialValue: selectedWeight,
             minValue: 1,
@@ -440,7 +450,10 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
-              title: const Text('Gender', style: TextStyle(fontWeight: FontWeight.w500)),
+              title: const Text(
+                'Gender',
+                style: TextStyle(fontWeight: FontWeight.w500),
+              ),
               contentPadding: const EdgeInsets.only(top: 12, bottom: 8),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -538,14 +551,20 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext),
-                  child: const Text('CANCEL', style: TextStyle(color: Colors.blue)),
+                  child: const Text(
+                    'CANCEL',
+                    style: TextStyle(color: Colors.blue),
+                  ),
                 ),
                 TextButton(
                   onPressed: () {
                     Navigator.pop(dialogContext);
                     _updateProfileField(gender: selectedGender);
                   },
-                  child: const Text('SAVE', style: TextStyle(color: Colors.blue)),
+                  child: const Text(
+                    'SAVE',
+                    style: TextStyle(color: Colors.blue),
+                  ),
                 ),
               ],
             );
@@ -567,7 +586,8 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
       }
     }
 
-    final List<PublicUserSettingRequest> updatedSettingsList = settingMap.entries
+    final List<PublicUserSettingRequest> updatedSettingsList = settingMap
+        .entries
         .map((e) => PublicUserSettingRequest(key: e.key, value: e.value))
         .toList();
 
@@ -576,13 +596,15 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
     final request = SettingRequestModel(
       age: _user!.age ?? 0,
       email: _user!.email,
-      favouriteClients: _user!.favouriteClients ?? [
-        "736b7c24-61ee-4330-cad4-08da94b9da53",
-        "71fafc7f-dddf-4a58-28e1-08d950d9887d",
-        "e6e2839b-013b-4aee-290e-08d950d9887d",
-        "a5953e92-ec83-4b11-1b14-08da9d3f5a64",
-        "9fd3eb28-03f1-4004-f244-08dab1b55d1e"
-      ],
+      favouriteClients:
+          _user!.favouriteClients ??
+          [
+            "736b7c24-61ee-4330-cad4-08da94b9da53",
+            "71fafc7f-dddf-4a58-28e1-08d950d9887d",
+            "e6e2839b-013b-4aee-290e-08d950d9887d",
+            "a5953e92-ec83-4b11-1b14-08da9d3f5a64",
+            "9fd3eb28-03f1-4004-f244-08dab1b55d1e",
+          ],
       firstName: newFirstName,
       lastName: newLastName,
       fullName: newFullName.isNotEmpty ? newFullName : _user!.fullName,
@@ -599,15 +621,11 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
     );
 
     context.read<ProfileSettingBloc>().add(
-          UpdateProfileSettingEvent(request: request),
-        );
+      UpdateProfileSettingEvent(request: request),
+    );
   }
 
-  void _updateProfileField({
-    int? age,
-    int? weight,
-    int? gender,
-  }) {
+  void _updateProfileField({int? age, int? weight, int? gender}) {
     if (_user == null) return;
 
     final Map<String, String> settingMap = {};
@@ -619,7 +637,8 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
       }
     }
 
-    final List<PublicUserSettingRequest> updatedSettingsList = settingMap.entries
+    final List<PublicUserSettingRequest> updatedSettingsList = settingMap
+        .entries
         .map((e) => PublicUserSettingRequest(key: e.key, value: e.value))
         .toList();
 
@@ -628,13 +647,15 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
     final request = SettingRequestModel(
       age: age ?? _user!.age ?? 0,
       email: _user!.email,
-      favouriteClients: _user!.favouriteClients ?? [
-        "736b7c24-61ee-4330-cad4-08da94b9da53",
-        "71fafc7f-dddf-4a58-28e1-08d950d9887d",
-        "e6e2839b-013b-4aee-290e-08d950d9887d",
-        "a5953e92-ec83-4b11-1b14-08da9d3f5a64",
-        "9fd3eb28-03f1-4004-f244-08dab1b55d1e"
-      ],
+      favouriteClients:
+          _user!.favouriteClients ??
+          [
+            "736b7c24-61ee-4330-cad4-08da94b9da53",
+            "71fafc7f-dddf-4a58-28e1-08d950d9887d",
+            "e6e2839b-013b-4aee-290e-08d950d9887d",
+            "a5953e92-ec83-4b11-1b14-08da9d3f5a64",
+            "9fd3eb28-03f1-4004-f244-08dab1b55d1e",
+          ],
       firstName: _user!.firstName,
       lastName: _user!.lastName,
       fullName: (_user!.fullName != null && _user!.fullName!.isNotEmpty)
@@ -653,8 +674,8 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
     );
 
     context.read<ProfileSettingBloc>().add(
-          UpdateProfileSettingEvent(request: request),
-        );
+      UpdateProfileSettingEvent(request: request),
+    );
   }
 
   void _updatePublicSetting(String key, String value) {
@@ -685,7 +706,8 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
 
     settingMap[key] = value;
 
-    final List<PublicUserSettingRequest> updatedSettingsList = settingMap.entries
+    final List<PublicUserSettingRequest> updatedSettingsList = settingMap
+        .entries
         .map((e) => PublicUserSettingRequest(key: e.key, value: e.value))
         .toList();
 
@@ -694,13 +716,15 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
     final request = SettingRequestModel(
       age: _user!.age ?? 0,
       email: _user!.email,
-      favouriteClients: _user!.favouriteClients ?? [
-        "736b7c24-61ee-4330-cad4-08da94b9da53",
-        "71fafc7f-dddf-4a58-28e1-08d950d9887d",
-        "e6e2839b-013b-4aee-290e-08d950d9887d",
-        "a5953e92-ec83-4b11-1b14-08da9d3f5a64",
-        "9fd3eb28-03f1-4004-f244-08dab1b55d1e"
-      ],
+      favouriteClients:
+          _user!.favouriteClients ??
+          [
+            "736b7c24-61ee-4330-cad4-08da94b9da53",
+            "71fafc7f-dddf-4a58-28e1-08d950d9887d",
+            "e6e2839b-013b-4aee-290e-08d950d9887d",
+            "a5953e92-ec83-4b11-1b14-08da9d3f5a64",
+            "9fd3eb28-03f1-4004-f244-08dab1b55d1e",
+          ],
       firstName: _user!.firstName,
       lastName: _user!.lastName,
       fullName: (_user!.fullName != null && _user!.fullName!.isNotEmpty)
@@ -719,8 +743,8 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
     );
 
     context.read<ProfileSettingBloc>().add(
-          UpdateProfileSettingEvent(request: request),
-        );
+      UpdateProfileSettingEvent(request: request),
+    );
   }
 
   ImageProvider _getProfileImageProvider() {
@@ -791,13 +815,19 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
             ..showSnackBar(
-              SnackBar(content: Text(state.message ?? 'Settings updated successfully!')),
+              SnackBar(
+                content: Text(
+                  state.message ?? 'Settings updated successfully!',
+                ),
+              ),
             );
         } else if (state.isFailure) {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
             ..showSnackBar(
-              SnackBar(content: Text(state.message ?? 'Failed to update settings')),
+              SnackBar(
+                content: Text(state.message ?? 'Failed to update settings'),
+              ),
             );
         }
       },
@@ -810,7 +840,10 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Profile picture section
-                AppText.subHeading("Upload Profile Picture", color: Colors.black),
+                AppText.subHeading(
+                  "Upload Profile Picture",
+                  color: Colors.black,
+                ),
                 const SizedBox(height: 8),
                 InkWell(
                   onTap: isLoading ? null : _showImagePickerModal,
@@ -827,7 +860,10 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
                               backgroundImage: _getProfileImageProvider(),
                             ),
                             const SizedBox(width: 16),
-                            AppText.label("Choose Profile Picture", color: Colors.black54),
+                            AppText.label(
+                              "Choose Profile Picture",
+                              color: Colors.black54,
+                            ),
                           ],
                         ),
                         const Icon(Icons.arrow_right, color: Colors.black54),
@@ -836,11 +872,7 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
                   ),
                 ),
                 const SizedBox(height: 8),
-                Divider(
-                  height: 1,
-                  thickness: 0.8,
-                  color: Colors.grey.shade300,
-                ),
+                Divider(height: 1, thickness: 0.8, color: Colors.grey.shade300),
                 const SizedBox(height: 8),
                 AppText.subHeading(
                   "Set your first name and last name",
@@ -859,7 +891,11 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             AppText.label(firstName, color: Colors.black87),
-                            const Icon(Icons.edit_outlined, size: 18, color: Colors.grey),
+                            const Icon(
+                              Icons.edit_outlined,
+                              size: 18,
+                              color: Colors.grey,
+                            ),
                           ],
                         ),
                         const SizedBox(height: 12),
@@ -873,7 +909,11 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             AppText.label(lastName, color: Colors.black87),
-                            const Icon(Icons.edit_outlined, size: 18, color: Colors.grey),
+                            const Icon(
+                              Icons.edit_outlined,
+                              size: 18,
+                              color: Colors.grey,
+                            ),
                           ],
                         ),
                       ],
@@ -881,11 +921,7 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
                   ),
                 ),
                 const SizedBox(height: 8),
-                Divider(
-                  height: 1,
-                  thickness: 0.8,
-                  color: Colors.grey.shade300,
-                ),
+                Divider(height: 1, thickness: 0.8, color: Colors.grey.shade300),
 
                 const SizedBox(height: 24),
 
@@ -917,11 +953,17 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
                     AppSettingTile(
                       title: "Screen always on during workout",
                       isSwitch: true,
-                      switchValue: _getBoolSetting('ScreenAlwaysOn', defaultValue: false),
+                      switchValue: _getBoolSetting(
+                        'ScreenAlwaysOn',
+                        defaultValue: false,
+                      ),
                       onSwitchChanged: isLoading
                           ? null
                           : (value) {
-                              _updatePublicSetting('ScreenAlwaysOn', value.toString());
+                              _updatePublicSetting(
+                                'ScreenAlwaysOn',
+                                value.toString(),
+                              );
                             },
                       onTap: () {},
                     ),
@@ -933,22 +975,34 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
                     AppSettingTile(
                       title: "Sync on Wi-Fi only",
                       isSwitch: true,
-                      switchValue: _getBoolSetting('SyncOnWifi', defaultValue: true),
+                      switchValue: _getBoolSetting(
+                        'SyncOnWifi',
+                        defaultValue: true,
+                      ),
                       onSwitchChanged: isLoading
                           ? null
                           : (value) {
-                              _updatePublicSetting('SyncOnWifi', value.toString());
+                              _updatePublicSetting(
+                                'SyncOnWifi',
+                                value.toString(),
+                              );
                             },
                       onTap: () {},
                     ),
                     AppSettingTile(
                       title: "ALARM",
                       isSwitch: true,
-                      switchValue: _getBoolSetting('EnableSosButton', defaultValue: true),
+                      switchValue: _getBoolSetting(
+                        'EnableSosButton',
+                        defaultValue: true,
+                      ),
                       onSwitchChanged: isLoading
                           ? null
                           : (value) {
-                              _updatePublicSetting('EnableSosButton', value.toString());
+                              _updatePublicSetting(
+                                'EnableSosButton',
+                                value.toString(),
+                              );
                             },
                       onTap: () {},
                     ),
@@ -959,10 +1013,7 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
                 AppSettingSection(
                   title: "CHANGE PASSWORD",
                   children: [
-                    AppSettingTile(
-                      title: "Change Password",
-                      onTap: () {},
-                    ),
+                    AppSettingTile(title: "Change Password", onTap: () {}),
                   ],
                 ),
 
@@ -983,9 +1034,7 @@ class _ProfileSettingClassState extends State<_ProfileSettingClass> {
               Positioned.fill(
                 child: Container(
                   color: Colors.black26,
-                  child: const Center(
-                    child: CircularProgressIndicator(),
-                  ),
+                  child: const Center(child: CircularProgressIndicator()),
                 ),
               ),
           ],
@@ -1019,8 +1068,10 @@ class _WheelSelectorState extends State<_WheelSelector> {
   @override
   void initState() {
     super.initState();
-    final initialIndex = (widget.initialValue - widget.minValue)
-        .clamp(0, widget.maxValue - widget.minValue);
+    final initialIndex = (widget.initialValue - widget.minValue).clamp(
+      0,
+      widget.maxValue - widget.minValue,
+    );
     _selectedIndex = initialIndex;
     _controller = FixedExtentScrollController(initialItem: initialIndex);
   }
@@ -1044,13 +1095,21 @@ class _WheelSelectorState extends State<_WheelSelector> {
             top: 45,
             left: 0,
             right: 0,
-            child: Divider(height: 1, thickness: 1, color: Colors.grey.shade400),
+            child: Divider(
+              height: 1,
+              thickness: 1,
+              color: Colors.grey.shade400,
+            ),
           ),
           Positioned(
             bottom: 45,
             left: 0,
             right: 0,
-            child: Divider(height: 1, thickness: 1, color: Colors.grey.shade400),
+            child: Divider(
+              height: 1,
+              thickness: 1,
+              color: Colors.grey.shade400,
+            ),
           ),
           ListWheelScrollView.useDelegate(
             controller: _controller,
@@ -1074,7 +1133,9 @@ class _WheelSelectorState extends State<_WheelSelector> {
                     '$value',
                     style: TextStyle(
                       fontSize: isSelected ? 18 : 15,
-                      fontWeight: isSelected ? FontWeight.w500 : FontWeight.normal,
+                      fontWeight: isSelected
+                          ? FontWeight.w500
+                          : FontWeight.normal,
                       color: isSelected ? Colors.black87 : Colors.grey.shade400,
                     ),
                   ),
