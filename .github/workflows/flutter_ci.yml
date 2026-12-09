@@ -41,3 +41,7 @@ jobs:
         with:
           name: release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Run tests
+        run: |
+          if [ -d test ]; then flutter test; else echo "No tests yet"; fi
