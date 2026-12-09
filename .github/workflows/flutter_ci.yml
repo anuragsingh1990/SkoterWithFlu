@@ -17,6 +17,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.47.2'
           channel: stable
           cache: true
 
@@ -40,10 +41,3 @@ jobs:
         with:
           name: release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
-
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-        flutter-version: '3.47.2'
-        channel: stable
-        cache: true
