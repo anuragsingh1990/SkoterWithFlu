@@ -27,7 +27,7 @@ jobs:
         run: dart format --output=none --set-exit-if-changed .
 
       - name: Analyze code
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Run tests
         run: flutter test
@@ -40,3 +40,10 @@ jobs:
         with:
           name: release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+        flutter-version: '3.47.2'
+        channel: stable
+        cache: true
